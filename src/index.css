@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --color-jade-deep: #0F2F2B;
+  --color-jade-mid: #163E39;
+  --color-celadon-mist: #E6EEE9;
+  --color-surface-light: #F4F7F5;
+  --color-lotus-blush: #EFC9C3;
+  --color-brass: #B68A4C;
+  --color-brass-hover: #C89B5B;
+  --color-ink: #17211F;
+  --color-muted: #5B6B66;
+  --color-border-light: #C6D3CC;
+  --color-border-dark: rgba(230, 238, 233, 0.16);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Raleway', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-organic-a: 3.5rem 1.25rem 3.5rem 1.25rem;
+  --radius-organic-b: 1.25rem 3.5rem 1.25rem 3.5rem;
+  --radius-arch: 999px 999px 1.25rem 1.25rem;
+  --radius-control: 0.625rem;
+}
+
+@theme inline {
+  --color-jade-deep: var(--color-jade-deep);
+  --color-jade-mid: var(--color-jade-mid);
+  --color-celadon-mist: var(--color-celadon-mist);
+  --color-surface-light: var(--color-surface-light);
+  --color-lotus-blush: var(--color-lotus-blush);
+  --color-brass: var(--color-brass);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+html {
+  background-color: var(--color-celadon-mist);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-celadon-mist);
+  color: var(--color-ink);
+  overflow-x: clip;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+/* Visible, accessible keyboard focus rings */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-lotus-blush);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-brass);
+  color: var(--color-ink);
+  font-weight: 500;
+  border-radius: 999px;
+  transition: inset-block-start 200ms ease;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Ambient steam/mist wisps in hero */
+@keyframes wisp-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.28;
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 24px), -90px, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.mist-wisp {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(230, 238, 233, 0.28) 0%, rgba(230, 238, 233, 0) 70%);
+  pointer-events: none;
+  animation: wisp-drift var(--duration, 16s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mist-wisp {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle organic image frame utilities */
+.frame-organic-a {
+  border-radius: var(--radius-organic-a);
+}
+
+.frame-organic-b {
+  border-radius: var(--radius-organic-b);
+}
+
+.frame-arch {
+  border-radius: var(--radius-arch);
+}
+
+/* Tabular figures for prices and hours */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
